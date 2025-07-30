@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\api;
 
 use App\Http\Controllers\Controller;
+use App\Models\Category;
 use App\Models\Product;
 use Illuminate\Http\Request;
 
@@ -10,7 +11,11 @@ class ProductController extends Controller
 {
     public function index()
     {
-        return Product::all();
+        return response()->json([
+            'category' => "All",
+            'slug' => "all",
+            'products' => Product::all()
+        ]);
     }
 
     public function store(Request $request)
@@ -49,5 +54,22 @@ class ProductController extends Controller
     public function showBySlug($slug)
     {
         return Product::where('slug', $slug)->firstOrFail();
+    }
+
+    public function getByCategory($slug)
+    {
+        $category = Category::where('slug', $slug)->first();
+
+        if (!$category) {
+            return response()->json(['message' => 'Category not found'], 404);
+        }
+
+        $products = $category->products()->with('category')->get();
+
+        return response()->json([
+            'category' => $category->name,
+            'slug' => $category->slug,
+            'products' => $products,
+        ]);
     }
 }

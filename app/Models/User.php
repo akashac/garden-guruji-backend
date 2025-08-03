@@ -15,6 +15,7 @@ class User extends Authenticatable implements MustVerifyEmail
     protected $table = 'hd4px_users';
 
     protected $fillable = [
+        'name',
         'email',
         'password',
         'phone',

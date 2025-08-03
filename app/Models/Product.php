@@ -11,11 +11,27 @@ class Product extends Model
 
     protected $table = 'hd4px_products';
 
-    protected $fillable = ['name', 'description', 'price', 'category_id', 'image'];
+    protected $fillable = [
+        'name', 'slug', 'price', 'stock', 'short_description', 'description', 'category_id', 'image', 'is_featured'
+    ];
 
     public function category()
     {
         return $this->belongsTo(Category::class);
+    }
+
+    /* relationships */
+    public function faqs()    { return $this->hasMany(Faq::class); }
+    public function reviews() { return $this->hasMany(Review::class); }
+
+    public function additionalInformation()
+    {
+        return $this->hasOne(AdditionalInformation::class);
+    }
+
+    public function getImageUrlAttribute(): string
+    {
+        return asset($this->image);
     }
 
     /*

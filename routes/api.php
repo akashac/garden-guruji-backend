@@ -46,10 +46,9 @@ Route::prefix('v1')->group(function () {
     Route::get('categories', [CategoryController::class, 'index']);
     Route::get('products', [ProductController::class, 'index']);
 
-    Route::get('categories/slug/{slug}', [CategoryController::class, 'showBySlug']);
+    Route::get('categories/{slug}', [CategoryController::class, 'showBySlug']);
     Route::get('categories/{slug}/products', [ProductController::class, 'getByCategory']);
 
-
-    Route::get('products/slug/{slug}', [ProductController::class, 'showBySlug']);
-
+    Route::get('products/best-seller', [ProductController::class, 'getBestSellingProducts']);
+    Route::get('products/{slug}', [ProductController::class, 'showBySlug']);
 });

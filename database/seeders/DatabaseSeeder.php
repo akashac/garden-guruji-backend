@@ -12,11 +12,24 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // \App\Models\User::factory(10)->create();
 
-        // \App\Models\User::factory()->create([
-        //     'name' => 'Test User',
-        //     'email' => 'test@example.com',
-        // ]);
+        $this->call([
+            RoleSeeder::class,
+            UserSeeder::class,
+            AddressSeeder::class,
+            CategorieSeeder::class,
+            ProductSeeder::class,
+            WishlistSeeder::class,
+            CartSeeder::class,
+            CartItemSeeder::class,
+            OrderSeeder::class,
+            OrderItemSeeder::class,
+            PaymentSeeder::class,
+            CouponSeeder::class,
+            EnquirieSeeder::class,
+            FaqSeeder::class,
+            ReviewSeeder::class,
+            SettingSeeder::class,
+        ]);
     }
 }

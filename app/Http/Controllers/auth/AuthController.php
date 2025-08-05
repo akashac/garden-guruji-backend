@@ -124,10 +124,8 @@ class AuthController extends Controller
             'token' => $token,
             'user'  => [
                 'email' => $user->email,
-                'role'    => [
-                    'id'   => $user->role->id,
-                    'name' => $user->role->name,
-                ],
+                'name' => $user->name,
+                'role'  => $user->role->name
             ],
         ], 200);
     }

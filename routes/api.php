@@ -1,9 +1,9 @@
 <?php
-
+use App\Http\Controllers\auth\AuthController;
+use App\Http\Controllers\api\CartController;
 use App\Http\Controllers\api\CategoryController;
 use App\Http\Controllers\api\EmailVerificationController;
 use App\Http\Controllers\api\ProductController;
-use App\Http\Controllers\auth\AuthController;
 use Illuminate\Foundation\Auth\EmailVerificationRequest;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -66,4 +66,17 @@ Route::prefix('v1')->group(function () {
 
     Route::get('products/best-seller', [ProductController::class, 'getBestSellingProducts']);
     Route::get('products/{slug}', [ProductController::class, 'showBySlug']);
+
+
+
+    Route::middleware('auth:sanctum')->group(function () {
+        Route::get   ('/cart',                [CartController::class, 'show']);
+        Route::post  ('/cart/items',          [CartController::class, 'addItem']);
+        Route::patch ('/cart/items/{product}',[CartController::class, 'updateItem']); // product id
+        Route::delete('/cart/items/{product}',[CartController::class, 'removeItem']);
+        Route::delete('/cart',                [CartController::class, 'clear']);
+        Route::post  ('/cart/merge',          [CartController::class, 'merge']);      // guest->user merge
+    });
+
+
 });

@@ -1,12 +1,12 @@
 <?php
 
 use App\Http\Controllers\api\CategoryController;
+use App\Http\Controllers\api\EmailVerificationController;
 use App\Http\Controllers\api\ProductController;
 use App\Http\Controllers\auth\AuthController;
 use Illuminate\Foundation\Auth\EmailVerificationRequest;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
-
 
 Route::prefix('v1')->group(function () {
 
@@ -37,7 +37,24 @@ Route::prefix('v1')->group(function () {
     Route::post('/register', [AuthController::class, 'register']);
 
 
+    // routes/web.php
 
+
+    Route::get('/email/verify/{id}/{hash}', function (EmailVerificationRequest $request) {
+        $request->fulfill();
+        return redirect(config('app.frontend_url', 'http://localhost:5173').'/email-verified?success=1');
+    })->middleware(['signed'])->name('verification.verify');
+
+
+    // Verify from email link
+    Route::get('/email/verify/{id}/{hash}', [EmailVerificationController::class, 'verify'])
+        ->middleware(['signed'])
+        ->name('verification.verify');
+
+// Resend (must be authenticated)
+    Route::post('/email/verification-notification', [EmailVerificationController::class, 'resend'])
+        ->middleware(['auth:sanctum','throttle:6,1'])
+        ->name('verification.send');
     //Route::apiResource('categories', CategoryController::class);
     //Route::apiResource('products', ProductController::class);
 

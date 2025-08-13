@@ -25,9 +25,10 @@ class AuthController extends Controller
         ]);
 
         $user = User::create([
+            'name' => $request->name,
             'email' => $request->email,
             'password' => $request->password,
-            'role_id' => 2,
+            'role_id' => 1,
             'email_verified_at' => null, // do not auto-verify
         ]);
 

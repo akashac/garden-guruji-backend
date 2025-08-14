@@ -1,5 +1,6 @@
 <?php
 use App\Http\Controllers\auth\AuthController;
+use App\Http\Controllers\api\AddressController;
 use App\Http\Controllers\api\CartController;
 use App\Http\Controllers\api\CategoryController;
 use App\Http\Controllers\api\EmailVerificationController;
@@ -78,5 +79,13 @@ Route::prefix('v1')->group(function () {
         Route::post  ('/cart/merge',          [CartController::class, 'merge']);      // guest->user merge
     });
 
+
+    Route::middleware('auth:sanctum')->group(function () {
+        Route::get('addresses',        [AddressController::class, 'index']);
+        Route::post('addresses',       [AddressController::class, 'store']);
+        Route::put('addresses/{addr}', [AddressController::class, 'update']);
+        Route::delete('addresses/{addr}', [AddressController::class, 'destroy']);
+        Route::post('addresses/{addr}/default', [AddressController::class, 'setDefault']);
+    });
 
 });

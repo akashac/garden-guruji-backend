@@ -19,17 +19,23 @@ class AuthController extends Controller
 
     public function register(Request $request)
     {
-        $request->validate([
-            'email' => 'required|email|unique:hd4px_users,email',
-            'password' => 'required|min:6|confirmed',
-        ]);
+
+        $rules = [
+            'email'                 => 'required|email|unique:hd4px_users,email',
+            'phone'                 => 'required|string|max:20|unique:hd4px_users,phone',
+            'password'              => 'required|min:6|confirmed',
+            'name'                  => 'required|string|max:120',
+        ];
+
+        $validated = $request->validate($rules);
 
         $user = User::create([
-            'name' => $request->name,
-            'email' => $request->email,
-            'password' => $request->password,
-            'role_id' => 1,
-            'email_verified_at' => null, // do not auto-verify
+            'name'              => $validated['name'],
+            'email'             => $validated['email'],
+            'phone'             => $validated['phone'],
+            'password'          => $validated['password'],
+            'role_id'           => 1,
+            'email_verified_at' => null,
         ]);
 
         // Dispatch email verification link

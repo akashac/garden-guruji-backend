@@ -145,4 +145,21 @@ class AuthController extends Controller
     }
 
 
+    public function me(Request $request)
+    {
+        $user = $request->user()->load('role:id,name');
+
+        // If your users table might not have 'name', fall back to email prefix
+        $displayName = $user->name ?? explode('@', $user->email)[0];
+
+        $token = $request->user()->currentAccessToken();
+        return response()->json([
+            'token' => $token,
+            'user'  => [
+                'email' => $user->email,
+                'name' => $user->name,
+                'role'  => $user->role->name
+            ],
+        ], 200);
+    }
 }

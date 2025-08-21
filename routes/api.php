@@ -34,10 +34,14 @@ Route::prefix('v1')->group(function () {
     */
 
     Route::post('/auth/login', [AuthController::class, 'login']);
-    Route::post('/auth/logout', [AuthController::class, 'logout'])->middleware('auth:sanctum');
+    //Route::post('/auth/logout', [AuthController::class, 'logout'])->middleware('auth:sanctum');
     Route::post('/register', [AuthController::class, 'register']);
 
 
+    Route::middleware('auth:sanctum')->group(function () {
+        Route::get('/auth/me', [AuthController::class, 'me']);
+        Route::post('/auth/logout', [AuthController::class, 'logout']);
+    });
     // routes/web.php
 
 
@@ -88,4 +92,6 @@ Route::prefix('v1')->group(function () {
         Route::post('addresses/{addr}/default', [AddressController::class, 'setDefault']);
     });
 
+    // Orders
+    Route::post('/orders', [OrderController::class, 'store']);
 });

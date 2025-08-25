@@ -12,6 +12,6 @@ class Payment extends Model
     protected $table = 'hd4px_payments';
 
     protected $fillable = [
-        'order_id', 'payment_id', 'amount', 'status', 'method'
+        'user_id', 'order_id', 'payment_id', 'amount', 'status', 'method'
     ];
 }

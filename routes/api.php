@@ -1,4 +1,8 @@
 <?php
+
+use App\Http\Controllers\api\EnquiryController;
+use App\Http\Controllers\api\OrderController;
+use App\Http\Controllers\api\RazorpayController;
 use App\Http\Controllers\auth\AuthController;
 use App\Http\Controllers\api\AddressController;
 use App\Http\Controllers\api\CartController;
@@ -94,4 +98,12 @@ Route::prefix('v1')->group(function () {
 
     // Orders
     Route::post('/orders', [OrderController::class, 'store']);
+
+    Route::post('/enquiries', [EnquiryController::class, 'store'])->middleware('throttle:20,1');
+
+    Route::middleware('auth:sanctum')->group(function () {
+        Route::post('/payments/razorpay/order',  [RazorpayController::class, 'createOrder']);
+        Route::post('/payments/razorpay/verify', [RazorpayController::class, 'verify']);
+    });
+    Route::post('/webhooks/razorpay', [RazorpayController::class, 'webhook']); // optional
 });
